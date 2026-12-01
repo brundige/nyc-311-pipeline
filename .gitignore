@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.venv/
+.idea/
+__pycache__/
+data/*
+!data/.gitkeep
+dashboard/public/data/*
+!dashboard/public/data/.gitkeep

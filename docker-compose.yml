@@ -1,0 +1,17 @@
+services:
+  airflow:
+    build: ./airflow
+    command: standalone
+    user: "${AIRFLOW_UID:-50000}:0"
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      # Local dev login: admin / admin (see airflow/passwords.json)
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/passwords.json
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/passwords.json:/opt/airflow/passwords.json
+      - ./spark_jobs:/opt/airflow/spark_jobs
+      - ./data:/opt/airflow/data
+      - ./dashboard/public/data:/opt/airflow/output
